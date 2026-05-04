@@ -14,6 +14,7 @@ export const PLAYERS: PlayerConfig[] = [
   { name: "Υ  Α  Σ  U  Ο", tag: "1877", region: "EUW1" },
   { name: "VieGoNext", tag: "GOat", region: "EUW1" },
   { name: "Musashi", tag: "9393", region: "EUW1" },
+  { name: "1OneShot23", tag: "0000", region: "EUW1" },
   // Add more players here ↓
 ];
 

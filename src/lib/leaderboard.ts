@@ -128,7 +128,7 @@ async function fetchPlayerData(
 
   const matchIds = await getMatchIds(account.puuid, region, 10);
   const matchTasks = matchIds.map((id) => () => getMatch(id, region));
-  const matches = await pLimit(matchTasks, 5);
+  const matches = await pLimit(matchTasks, 2);
 
   const outcomes: boolean[] = matches
     .filter((m) => m !== null)
@@ -227,7 +227,7 @@ export interface LeaderboardResult {
 export async function getLeaderboard(): Promise<LeaderboardResult> {
   try {
     const tasks = PLAYERS.map((p) => () => fetchPlayerData(p));
-    const raw = await pLimit(tasks, 3);
+    const raw = await pLimit(tasks, 1);
     const sorted = sortByRank(raw).map((player, i) => ({ ...player, rank: i + 1 }));
     return { players: sorted, updatedAt: new Date().toISOString() };
   } catch (err) {

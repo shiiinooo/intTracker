@@ -187,6 +187,8 @@ export async function pLimit<T>(
     while (index < tasks.length) {
       const current = index++;
       results[current] = await tasks[current]();
+      // Small delay to stay within Riot dev key limits (100 req / 2 min)
+      if (index < tasks.length) await new Promise((r) => setTimeout(r, 150));
     }
   }
 
